@@ -25,9 +25,38 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-[#090b11] text-gray-100 selection:bg-violet-500/30 selection:text-violet-200">
+        {/* Modern navigation header */}
+        <header className="sticky top-0 z-50 glass-panel border-b border-gray-900/60 bg-[#090b11]/60 px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-violet-500/20">
+              U
+            </div>
+            <div>
+              <span className="font-extrabold text-sm tracking-wider bg-gradient-to-r from-violet-400 to-indigo-400 bg-clip-text text-transparent">
+                PS-UPLOAD
+              </span>
+              <span className="text-[10px] text-gray-500 block -mt-0.5 font-medium tracking-widest">
+                FILE HANDLING SERVICE
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-4 text-xs font-semibold text-gray-400">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span className="text-gray-300">Stacja lokalna</span>
+          </div>
+        </header>
+
+        {/* Children content */}
+        <div className="flex-1 flex flex-col">{children}</div>
+
+        {/* Minimalist footer */}
+        <footer className="py-6 text-center text-xs text-gray-600 border-t border-gray-950 bg-gray-950/20 mt-auto">
+          <p>© 2026 PS-UPLOAD • Standalone microservice for ps-map integrations</p>
+        </footer>
+      </body>
     </html>
   );
 }
